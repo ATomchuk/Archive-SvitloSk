@@ -1,6 +1,6 @@
 # Archive-SvitloSk
 
-Пакет **затвердженої специфікації v1.1** та первинної документації модуля архіву проєкту SvitloSk. Модуль призначений для довгострокового зберігання опублікованих графіків погодинних відключень (ГПВ) Старокостянтинівської громади у вигляді **одного JSON на календарний місяць**, придатного для читання PWA.
+Пакет **затвердженої специфікації v1.2** та первинної документації модуля архіву проєкту SvitloSk. Модуль призначений для довгострокового зберігання опублікованих графіків погодинних відключень (ГПВ) Старокостянтинівської громади у вигляді **одного JSON на календарний місяць**, придатного для читання PWA.
 
 > **Статус:** рішення Q1–Q9 і S1 затверджено; ліцензії — MIT для коду/документації/схем і CC BY 4.0 для похідних даних. **Репозиторій [ATomchuk/Archive-SvitloSk](https://github.com/ATomchuk/Archive-SvitloSk) створено 01.01.2027**, `main` опубліковано, `data` містить bootstrap, GitHub Pages увімкнено. Код, тести й робочий конвеєр — наступний етап.
 
@@ -8,7 +8,7 @@
 
 | Роль | Документ |
 |---|---|
-| Власник / рев’юер | [Специфікація v1.0](SPECIFICATION.md) → [Рішення (ADR)](docs/adr/README.md) → [ТЗ](docs/00-TZ-Archive-SvitloSk.md) |
+| Власник / рев’юер | [Специфікація v1.2](SPECIFICATION.md) → [Критичний аудит](docs/09-critical-review.md) → [Рішення (ADR)](docs/adr/README.md) → [ТЗ](docs/00-TZ-Archive-SvitloSk.md) |
 | Розробник архіву | [Специфікація](SPECIFICATION.md) → [Контракт даних](docs/02-data-contract.md) → [Метрики](docs/03-metrics.md) → [Збір та експлуатація](docs/04-ingestion-and-operations.md) → [Якість і приймання](docs/06-quality-and-acceptance.md) |
 | Розробник PWA | [PWA-інтеграція](docs/05-pwa-integration.md) → [Приклади](examples/README.md) → [Специфікація §8](SPECIFICATION.md) |
 | Готовність GitHub / реліз | [Готовність до створення репозиторію](docs/07-github-readiness.md) → [repository-metadata](.github/repository-metadata.json) |
@@ -21,6 +21,7 @@
 - **[docs/](docs/README.md)** — ТЗ, обсяг і глосарій, контракт даних, метрики, експлуатація, PWA-інтеграція, якість, готовність GitHub, 9 ADR.
 - **[docs/07-github-readiness.md](docs/07-github-readiness.md)** — дослідження готовності, факти перевірки, описи/topics, план створення й умови GO.
 - **[docs/08-github-launch-report.md](docs/08-github-launch-report.md)** — фактичний акт створення: гілки, коміти, Pages, перевірки, залишкові кроки.
+- **[docs/09-critical-review.md](docs/09-critical-review.md)** — критичний аудит перед кодом: P0-виправлення, 6 відкритих P1-рішень, план дій.
 - **[schemas/](schemas/)** — JSON Schema Draft 2020-12 для місячного файла й `index.json`.
 - **[examples/](examples/README.md)** — повний `final`-місяць, `draft` із `missing`-днем і неповними тижнями, приклад `index.json` з SHA-256. **Усі дані синтетичні.**
 - **[CHANGELOG.md](CHANGELOG.md)** — історія змін контракту й документації.
@@ -47,15 +48,19 @@
 Репозиторій **створено**: **https://github.com/ATomchuk/Archive-SvitloSk** (public). Гілки: `main` (код/документи), `data` (bootstrap). GitHub Pages: source `data`, `/`; base URL `https://atomchuk.github.io/Archive-SvitloSk/data/`. Стан і перевірки — у [docs/08-github-launch-report.md](docs/08-github-launch-report.md); передумови й preflight — у [docs/07-github-readiness.md](docs/07-github-readiness.md).
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/github/Test-ArchiveRepoReadiness.ps1   # preflight
-powershell -ExecutionPolicy Bypass -File scripts/github/New-ArchiveRepository.ps1       # dry-run плану
+powershell -ExecutionPolicy Bypass -File scripts/github/Test-ArchiveRepoReadiness.ps1   # лише pre-creation preflight; тепер очікувано NO-GO (репо вже є)
+powershell -ExecutionPolicy Bypass -File scripts/github/New-ArchiveRepository.ps1       # dry-run плану (не змінює GitHub)
 ```
+
+`Test-ArchiveRepoReadiness.ps1` перевіряє **вільність** цільового імені, тому після створення репозиторію він закономірно повертає NO-GO. Це не означає проблему з репозиторієм; фактичний стан — у [docs/08-github-launch-report.md](docs/08-github-launch-report.md).
 
 ## Наступний крок
 
-1. Реалізація за [docs/04-ingestion-and-operations.md](docs/04-ingestion-and-operations.md) і [docs/06-quality-and-acceptance.md](docs/06-quality-and-acceptance.md): щоденний конвеєр, gate-перевірки, `index.json`, workflow, «сухий» прогін на реальних даних парсера й прототип читання PWA.
-2. Публікація першого `data/index.json` і перевірка `https://atomchuk.github.io/Archive-SvitloSk/data/index.json`.
-3. Після появи CI — branch protection для `main` і перевірка, що nightly має `contents: write` лише для `data`.
+1. Закрити P1-рішення з [docs/09-critical-review.md](docs/09-critical-review.md): місяць без жодної покритої доби, minor-сумісність, reimport/final errata, контракт довідника `subqueues` для PWA.
+2. Додати contract-тести, CI, фікстури (включно з частковим скасуванням ГПВ) і виконати «сухий» прогін на 3–5 реальних добах парсера — до написання нічного конвеєра.
+3. Реалізація за [docs/04-ingestion-and-operations.md](docs/04-ingestion-and-operations.md) і [docs/06-quality-and-acceptance.md](docs/06-quality-and-acceptance.md): щоденний конвеєр, gate-перевірки, `index.json`, workflow, прототип читання PWA.
+4. Публікація першого `data/index.json` і перевірка `https://atomchuk.github.io/Archive-SvitloSk/data/index.json`.
+5. Після появи CI — branch protection для `main` і перевірка, що nightly має `contents: write` лише для `data`.
 
 Репозиторій уже створено; повторний запуск `New-ArchiveRepository.ps1 -Execute` на ньому очікувано відмовить («already exists») — це захист від перезапису.
 
