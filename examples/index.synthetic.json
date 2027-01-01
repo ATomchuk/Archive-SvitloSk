@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "dataset": "archive-index",
+  "generated_at": "2026-12-30T00:21:12+02:00",
+  "months": [
+    {
+      "month": "2026-12",
+      "status": "draft",
+      "revision": 5,
+      "path": "months/2026-12.json",
+      "sha256": "1d0e63b5862a8f0278761af570c0d6a7d4a55fd2c7631d2893ae0f5a0e5fa7eb",
+      "size_bytes": 48987
+    },
+    {
+      "month": "2026-11",
+      "status": "final",
+      "revision": 2,
+      "path": "months/2026-11.json",
+      "sha256": "dae82a33fec86065e3f5bd32945202128530f4ac8c6a57c8c1d736c6ef7a53fb",
+      "size_bytes": 54548
+    }
+  ]
+}

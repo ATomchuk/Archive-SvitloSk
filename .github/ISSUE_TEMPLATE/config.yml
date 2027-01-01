@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Безпека / приватний звіт
+    url: https://github.com/ATomchuk/Archive-SvitloSk/security/advisories/new
+    about: Не відкривайте публічний Issue для вразливостей або витоку секретів.

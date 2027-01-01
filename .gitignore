@@ -1,0 +1,41 @@
+# Local scratch and validation tools
+.work/
+.tools/
+tmp/
+
+# Generated data belongs to the data branch, never to main
+/data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+
+# Node.js (if tooling is added later)
+node_modules/
+npm-debug.log*
+
+# Build output
+dist/
+build/
+*.egg-info/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

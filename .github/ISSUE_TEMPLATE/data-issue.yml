@@ -1,0 +1,53 @@
+name: Дані / конкретний місяць
+description: Розбіжність у місячному файлі, індексі або статистиці.
+title: "[Data] "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Архів містить **опублікований графік ГПВ**, а не фактичні відключення.
+        Не вставляйте персональні дані. Для критичних питань звертайтеся до офіційних публікацій обленерго.
+  - type: input
+    id: month
+    attributes:
+      label: Місяць
+      placeholder: "YYYY-MM"
+    validations:
+      required: true
+  - type: input
+    id: day
+    attributes:
+      label: Дата (якщо проблема в добі)
+      placeholder: "YYYY-MM-DD"
+  - type: input
+    id: subqueue
+    attributes:
+      label: Підчерга (якщо відомо)
+      placeholder: "1.1 … 6.2"
+  - type: textarea
+    id: observed
+    attributes:
+      label: Що в архіві
+      description: Поле, значення, посилання на рядок файла/ревізію.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Що очікувалося
+      description: Якщо є джерело, додайте публічне посилання на публікацію ГПВ.
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Редакція / SHA-256
+      placeholder: "revision 5; sha256: …"
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Підтвердження
+      options:
+        - label: Я перевірив(ла), що це стосується графіка ГПВ, а не фактичного відключення поза графіком.
+          required: true

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ATomchuk/Archive-SvitloSk/main/schemas/index-1.0.schema.json",
+  "title": "SvitloSk archive — months index",
+  "description": "Discovery index for published monthly archive files. One entry per published month; all paths and hashes refer to files in the same data branch commit. Sorted newest month first.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "dataset", "generated_at", "months"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "dataset": { "const": "archive-index" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "months": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 600,
+      "items": { "$ref": "#/$defs/monthEntry" },
+      "description": "Унікальні місяці, відсортовані за month за спаданням (новіші першими)."
+    }
+  },
+  "$defs": {
+    "month": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+    },
+    "monthEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["month", "status", "revision", "path", "sha256", "size_bytes"],
+      "properties": {
+        "month": { "$ref": "#/$defs/month" },
+        "status": { "enum": ["draft", "final"] },
+        "revision": { "type": "integer", "minimum": 1 },
+        "path": {
+          "type": "string",
+          "pattern": "^months/[0-9]{4}-(0[1-9]|1[0-2])\\.json$",
+          "description": "Шлях відносно data/ (і відносно розташування index.json)."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 точних байтів місячного файла."
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Розмір місячного файла в байтах."
+        }
+      }
+    }
+  }
+}

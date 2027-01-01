@@ -1,0 +1,52 @@
+{
+  "owner": "ATomchuk",
+  "name": "Archive-SvitloSk",
+  "full_name": "ATomchuk/Archive-SvitloSk",
+  "description": "Specification and monthly GPV archive for SvitloSk: one JSON per month, 12 subqueues, 30-minute intervals, weekly and monthly statistics.",
+  "description_uk": "Специфікація та місячний архів ГПВ SvitloSk: один JSON на місяць, 12 підчерг, 30-хвилинні інтервали, тижнева й місячна статистика.",
+  "homepage": "",
+  "homepage_planned": "https://atomchuk.github.io/Archive-SvitloSk/data/",
+  "visibility": "public",
+  "default_branch": "main",
+  "topics": [
+    "svitlosk",
+    "power-outages",
+    "outage-schedules",
+    "gpv",
+    "open-data",
+    "starokostiantyniv",
+    "khmelnytskyi",
+    "ukraine",
+    "json-schema",
+    "github-pages",
+    "energy",
+    "archive",
+    "data-contract",
+    "pwa"
+  ],
+  "features": {
+    "issues": true,
+    "wiki": false,
+    "projects": false,
+    "discussions": false,
+    "squash_merge": true,
+    "merge_commit": false,
+    "rebase_merge": false,
+    "delete_branch_on_merge": true
+  },
+  "pages": {
+    "source_branch": "data",
+    "source_path": "/",
+    "base_url": "https://atomchuk.github.io/Archive-SvitloSk/data/"
+  },
+  "branches": {
+    "main": "code, schemas, documentation, tests",
+    "data": "generated data only: data/index.json, data/months/*.json, data/status/nightly.json"
+  },
+  "licenses": {
+    "code": "MIT",
+    "data": "CC-BY-4.0"
+  },
+  "release": "1.1",
+  "contract": "archive-month 1.0"
+}

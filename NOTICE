@@ -1,0 +1,37 @@
+Archive-SvitloSk
+================
+
+Independent open-data archive of published hourly outage schedules (GPV) for
+Starokostiantyniv Urban Territorial Community
+(KATOTTG: UA68040390000011141).
+
+Source Code and Documentation License: MIT (see LICENSE)
+Published Data License: CC BY 4.0 (see LICENSE-DATA)
+
+Data Lineage and Attribution
+----------------------------
+1. JSC "Khmelnytskoblenergo" (АТ «Хмельницькобленерго»)
+   - URL: https://hoe.com.ua
+   - Role: Official primary source of GPV publications.
+   - Note: Archive-SvitloSk is not affiliated with or endorsed by
+     JSC "Khmelnytskoblenergo" and is not its official service.
+
+2. Parser-SvitloSk-2
+   - URL: https://github.com/ATomchuk/Parser-SvitloSk-2
+   - Role: Upstream parser and daily archive of GPV publications
+     (`data/archive/gpv/YYYY-MM-DD.json`).
+   - License: code MIT; derived data CC BY 4.0.
+
+3. Archive-SvitloSk
+   - Role: Monthly aggregation, weekly/monthly statistics, monthly index,
+     schemas and PWA-oriented data contract.
+
+Scope and Disclaimer
+--------------------
+The archive stores published GPV schedules, not actual outage events. Data
+are provided "AS IS" without warranty of completeness, timeliness or accuracy.
+Always verify critical information against official publications of
+JSC "Khmelnytskoblenergo".
+
+Synthetic examples in `examples/` are illustrative only and must not be used
+as real outage information.

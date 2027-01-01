@@ -1,0 +1,42 @@
+name: Документація або контракт
+description: Помилка, неясність або пропозиція щодо специфікації, схеми чи документації.
+title: "[Docs] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Дякуємо! Це публічний архів **опублікованого графіка ГПВ**, а не офіційний сервіс обленерго.
+        Для помилки в даних використовуйте шаблон «Дані / конкретний місяць».
+  - type: dropdown
+    id: area
+    attributes:
+      label: Що стосується зміни?
+      options:
+        - Специфікація або контракт
+        - JSON Schema
+        - Приклад
+        - Документація / посилання
+        - PWA-інтеграція
+        - Інше
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Що незрозуміло або неправильно?
+      description: Вкажіть файл/розділ і бажаний результат.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Пропозиція
+      description: Як має бути? Якщо це зміна семантики — нагадайте про ADR.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Перевірки
+      options:
+        - label: Я переглянув(ла) SPECIFICATION.md / відповідний розділ документації.
+          required: false

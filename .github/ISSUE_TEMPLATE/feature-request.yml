@@ -1,0 +1,28 @@
+name: Пропозиція функції
+description: Ідея для архіву, PWA-читання або майбутньої версії.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Яку потребу це закриває?
+      description: Опишіть користувацький сценарій, а не лише рішення.
+    validations:
+      required: true
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Що це зачіпає?
+      options:
+        - Поточний архів (v1.x, без зміни семантики)
+        - Майбутня версія (нова семантика / окремий шар)
+        - PWA-відображення
+        - Документація
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативи
+      description: Що вже пробували або чому поточний контракт не підходить?

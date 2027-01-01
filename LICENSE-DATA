@@ -1,0 +1,34 @@
+# Data License — CC BY 4.0
+
+Published structured datasets in this project — including `data/index.json`,
+`data/months/YYYY-MM.json` on the `data` branch and the synthetic JSON examples
+in `examples/` — are made available under the **Creative Commons Attribution
+4.0 International (CC BY 4.0)** license, excluding third-party primary-source
+rights where applicable.
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+## Attribution
+
+When reusing the datasets, credit:
+
+> Archive-SvitloSk (CC BY 4.0). Primary source: JSC "Khmelnytskoblenergo"
+> (АТ «Хмельницькобленерго»), https://hoe.com.ua. Upstream processing:
+> Parser-SvitloSk-2, https://github.com/ATomchuk/Parser-SvitloSk-2.
+
+- Primary source of the GPV publications: JSC "Khmelnytskoblenergo"
+  (АТ «Хмельницькобленерго»), https://hoe.com.ua.
+- Upstream open-data parser and daily archive: Parser-SvitloSk-2.
+- Archive-SvitloSk is an independent open-data initiative and is **not**
+  affiliated with, endorsed by, or an official service of
+  JSC "Khmelnytskoblenergo".
+- Code, scripts, JSON Schemas and documentation are licensed under MIT;
+  see `LICENSE`.
+
+## Disclaimer
+
+The datasets are provided "AS IS", without warranty of any kind, express or
+implied, including completeness, timeliness or accuracy. The archive contains
+the published GPV schedule, not a log of actual power outages. Always verify
+critical information against official publications of
+JSC "Khmelnytskoblenergo".

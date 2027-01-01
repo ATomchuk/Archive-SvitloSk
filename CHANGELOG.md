@@ -1,0 +1,65 @@
+# Changelog
+
+Формат — за принципами Keep a Changelog; версії стосуються **контракту даних і документації**. Редакції окремих місячних файлів (`revision`) ведуться в самих файлах і не є версіями модуля.
+
+## [1.1] — 2027-01-01
+
+### Затверджено
+
+- Ліцензії (Q9, [ADR-0009](docs/adr/0009-licensing.md)): код, скрипти, workflow, тести, JSON Schema й документація — **MIT**; похідні структуровані дані — **CC BY 4.0** з атрибуцією першоджерела.
+- Підготовлено створення GitHub-репозиторію `ATomchuk/Archive-SvitloSk`: [`docs/07-github-readiness.md`](docs/07-github-readiness.md), [`.github/repository-metadata.json`](.github/repository-metadata.json), скрипти preflight і створення.
+
+### Додано
+
+- [`LICENSE`](LICENSE), [`LICENSE-DATA`](LICENSE-DATA), [`NOTICE`](NOTICE), [`SOURCES.md`](SOURCES.md).
+- Community-файли: `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, `CODE_OF_CONDUCT.md`, `.github/CODEOWNERS`, Issue/PR-шаблони, `.gitignore`, `.gitattributes`, `.editorconfig`.
+- [`scripts/github/Test-ArchiveRepoReadiness.ps1`](scripts/github/Test-ArchiveRepoReadiness.ps1) — preflight GitHub/git/пакета; [`scripts/github/New-ArchiveRepository.ps1`](scripts/github/New-ArchiveRepository.ps1) — створення репозиторію (dry-run за замовчуванням).
+
+### Змінено
+
+- `SPECIFICATION.md` і ТЗ → v1.1; AR-53 оновлено; контракт даних `archive-month` 1.0 **не змінювався**.
+- Усі рішення Q1–Q9 і S1 закриті; відкритих питань немає.
+
+### Не входить
+
+- Реальне створення репозиторію, push, GitHub Pages і реалізація конвеєра — окремий наступний крок. End-to-end створення ще не виконувалося.
+
+## [1.0] — 2026-12-31
+
+### Затверджено
+
+- Базова специфікація [`SPECIFICATION.md`](SPECIFICATION.md): вимоги AR-01–AR-54.
+- Рішення власника Q1–Q8 і S1: лише ГПВ по 12 підчергах; 30-хв точність; незважені метрики; статистика в тому самому місячному файлі; ISO-тижні, обрізані місяцем; `draft` до 8-го числа 00:20 за Києвом; історія по підчерзі за поточним довідником; `ATomchuk/Archive-SvitloSk`, гілки `main`/`data`, GitHub Pages з `data`.
+
+### Додано
+
+- Нормативна специфікація та первинний набір документів `docs/00`–`docs/06`, ADR-0001–0008, [`docs/README.md`](docs/README.md).
+- [`schemas/archive-month-1.0.schema.json`](schemas/archive-month-1.0.schema.json) — місячний контракт (Draft 2020-12).
+- [`schemas/index-1.0.schema.json`](schemas/index-1.0.schema.json) — контракт `data/index.json`.
+- Синтетичні приклади: [`2026-11.synthetic.json`](examples/2026-11.synthetic.json) (`final`, 30 днів), [`2026-12.draft.synthetic.json`](examples/2026-12.draft.synthetic.json) (`draft`, `missing`, неповні тижні), [`index.synthetic.json`](examples/index.synthetic.json).
+- Документ про якість і приймання з тестами T-01–T-25 і матрицею трасування.
+
+### Змінено
+
+- ТЗ [`docs/00-TZ-Archive-SvitloSk.md`](docs/00-TZ-Archive-SvitloSk.md) з v0.2 до v1.0: Q1–Q8 і S1 закриті; відкритими лишилися лише ліцензії.
+- Визначено `source.contract` = `1.4` як єдиний підтримуваний контракт парсера для v1.0.
+- Уточнено правила ревізій: `draft`→`final` збільшує `revision`; зміна лише `generated_at` — ні; no-op не створює коміт.
+- Уточнено, що вже зафіксовані в чернетці `complete`/`canceled` дні не перечитуються (захист від 35-денного retention парсера).
+
+### Не закрито
+
+- Ліцензії коду й даних (рекомендація: MIT + CC BY 4.0). Файли `LICENSE*` не додаються до рішення власника.
+
+## [0.2] — 2026-12-31
+
+### Додано
+
+- §3.8 ТЗ: пояснення «шару» статистики; рішення S1 — тижнева й місячна статистика в тому самому місячному файлі, окремий внутрішній модуль обчислення; глибша аналітика — кандидат на v1.1.
+- §11.1 ТЗ: погоджені Q1–Q4 і S1.
+
+## [0.1] — 2026-12-30
+
+### Додано
+
+- Перше ТЗ [`docs/00-TZ-Archive-SvitloSk.md`](docs/00-TZ-Archive-SvitloSk.md) для погодження.
+- Схема-кандидат `archive-month` 1.0 і два синтетичні приклади місячних файлів.
