@@ -2,7 +2,7 @@
 
 Пакет **затвердженої специфікації v1.4** та первинної документації модуля архіву проєкту SvitloSk. Модуль призначений для довгострокового зберігання опублікованих графіків погодинних відключень (ГПВ) Старокостянтинівської громади у вигляді **одного JSON на календарний місяць**, придатного для читання PWA.
 
-> **Статус:** рішення Q1–Q9 і S1 затверджено; ліцензії — MIT для коду/документації/схем і CC BY 4.0 для похідних даних. **Репозиторій [ATomchuk/Archive-SvitloSk](https://github.com/ATomchuk/Archive-SvitloSk) створено 01.01.2027**, `main` опубліковано, `data` містить bootstrap, GitHub Pages увімкнено. Код, тести й робочий конвеєр — наступний етап.
+> **Статус:** рішення Q1–Q9 і S1 затверджено; ліцензії — MIT / CC BY 4.0. **Репозиторій [ATomchuk/Archive-SvitloSk](https://github.com/ATomchuk/Archive-SvitloSk) створено 01.01.2027**, nightly-конвеєр реалізовано, **перший реальний архів опубліковано**: `data/index.json` + `data/months/2026-12.json` (draft, rev 1) доступні на GitHub Pages.
 
 ## З чого почати
 
@@ -23,6 +23,7 @@
 - **[docs/08-github-launch-report.md](docs/08-github-launch-report.md)** — фактичний акт створення: гілки, коміти, Pages, перевірки, залишкові кроки.
 - **[docs/09-critical-review.md](docs/09-critical-review.md)** — критичний аудит перед кодом: P0-виправлення, 6 відкритих P1-рішень, план дій.
 - **[docs/10-real-parser-dry-run.md](docs/10-real-parser-dry-run.md)** — dry-run на реальному грудні 2026: 31 доба, 28 covered, 3 missing; Schema + semantic PASS.
+- **[docs/11-first-publication.md](docs/11-first-publication.md)** — акт першої публікації: workflow, коміт джерела, SHA, Pages, перевірки.
 - **[schemas/](schemas/)** — JSON Schema Draft 2020-12 для місячного файла й `index.json`.
 - **[examples/](examples/README.md)** — повний `final`-місяць, `draft` із `missing`-днем і неповними тижнями, приклад `index.json` з SHA-256. **Усі дані синтетичні.**
 - **[CHANGELOG.md](CHANGELOG.md)** — історія змін контракту й документації.
@@ -42,7 +43,7 @@
 
 ## Що перевірено
 
-Обидва місячні приклади, індекс, еталонне ядро `src/archive_svitlosk`, 5 реальних добових фікстур і синтетичні canceled-фікстури перевіряються **31 автоматичним тестом** (`tests/`) у GitHub Actions (`.github/workflows/contracts.yml`): JSON Schema Draft 2020-12, семантичні інваріанти, формули/округлення, DST, ISO-тиждень на межі року, first-capture/all-missing, canceled-мапінг, docs-check. Окремо виконано dry-run повного реального грудня 2026 — див. [docs/10](docs/10-real-parser-dry-run.md).
+Обидва місячні приклади, індекс, еталонне ядро, lifecycle-конвеєр, 5 реальних добових фікстур і синтетичні canceled-фікстури перевіряються **39 автоматичними тестами** (`tests/`) у GitHub Actions (`.github/workflows/contracts.yml`): JSON Schema Draft 2020-12, семантичні інваріанти, формули/округлення, DST, ISO-тиждень на межі року, first-capture/all-missing, canceled-мапінг, `draft`→`final`, errata, index, docs-check.
 
 ## GitHub-репозиторій
 
@@ -57,10 +58,11 @@ powershell -ExecutionPolicy Bypass -File scripts/github/New-ArchiveRepository.ps
 
 ## Наступний крок
 
-1. **P1-4 закрито:** є еталонне ядро, 31 тест, CI, реальні фікстури й dry-run. **P1-6 закрито:** точний контракт довідника — у `docs/05` §4.1. **P1-5:** docs-check додано; консолідація ТЗ/SPEC лишається P2.
-2. Наступний етап — реалізація за [docs/04-ingestion-and-operations.md](docs/04-ingestion-and-operations.md) і [docs/06-quality-and-acceptance.md](docs/06-quality-and-acceptance.md): щоденний конвеєр, життєвий цикл `draft`→`final`, owner-only errata, `index.json`, nightly workflow, прототип читання PWA.
-3. Публікація першого `data/index.json` і перевірка `https://atomchuk.github.io/Archive-SvitloSk/data/index.json`.
-4. Branch protection для `main` після першого CI; перевірка, що nightly має `contents: write` лише для `data`.
+1. **P1-1–P1-4 і P1-6 закрито; P1-5** — docs-check додано, консолідація ТЗ/SPEC — P2.
+2. Реалізовано `archive_svitlosk.pipeline`, `nightly.yml`, owner-only errata, `index.json` і першу публікацію — див. [docs/11](docs/11-first-publication.md).
+3. Налаштувати зовнішній cron на 00:20 Europe/Kyiv (основним тригером; GitHub schedule — резерв).
+4. Увімкнути branch protection для `main`; перевірити фіналізацію `2026-12` 8 січня (`draft`→`final`, rev 2).
+5. Підключити PWA до `https://atomchuk.github.io/Archive-SvitloSk/data/index.json` і перевірити стани `draft`/`missing`/partial-тижнів.
 
 Репозиторій уже створено; повторний запуск `New-ArchiveRepository.ps1 -Execute` на ньому очікувано відмовить («already exists») — це захист від перезапису.
 

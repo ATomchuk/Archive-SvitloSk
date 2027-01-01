@@ -29,7 +29,8 @@
 | 08 | [Акт створення GitHub](08-github-launch-report.md) | Фактично створений репозиторій, гілки, коміти, Pages, перевірки, залишкові кроки |
 | 09 | [Критичний аудит](09-critical-review.md) | Аудит перед кодом: P0/P1/P2, план закриття, що вже виправлено |
 | 10 | [Dry-run на реальних даних](10-real-parser-dry-run.md) | Грудень 2026: 31 доба, 28 covered, 3 missing; перевірка T-24, контракт парсера 1.5 |
-| 11 | [ADR](adr/README.md) | 10 архітектурних рішень із контекстом і наслідками (включно з ліцензіями, P1-1–P1-3, errata) |
+| 11 | [Перша публікація даних](11-first-publication.md) | Workflow 53153120887, `data/index.json` + `2026-12.json`, SHA, Pages, перевірки |
+| 12 | [ADR](adr/README.md) | 10 архітектурних рішень із контекстом і наслідками (включно з ліцензіями, P1-1–P1-3, errata) |
 | — | [CHANGELOG.md](../CHANGELOG.md) | Історія змін контракту, документації, схеми |
 
 ## Машинні артефакти
@@ -42,7 +43,8 @@
 - [`.github/repository-metadata.json`](../.github/repository-metadata.json) — metadata для створення репозиторію.
 - [`scripts/github/`](../scripts/github/Test-ArchiveRepoReadiness.ps1) — preflight і скрипт створення.
 - [`src/archive_svitlosk/`](../src/archive_svitlosk/__init__.py) — еталонне ядро: інтервали, мапінг джерела, метрики, збірка, семантичний валідатор.
-- [`tests/`](../tests/test_examples.py) — 30 contract-тестів; [`scripts/contracts/dry_run_real_month.py`](../scripts/contracts/dry_run_real_month.py) — read-only dry-run.
+- [`tests/`](../tests/test_examples.py) — 39 contract-тестів; [`scripts/contracts/dry_run_real_month.py`](../scripts/contracts/dry_run_real_month.py) — read-only dry-run.
+- [`.github/workflows/nightly.yml`](../.github/workflows/nightly.yml) — nightly/errata; [`src/archive_svitlosk/pipeline.py`](../src/archive_svitlosk/pipeline.py) — lifecycle, index, status.
 
 ## Джерела істини
 

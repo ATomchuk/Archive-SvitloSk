@@ -48,6 +48,7 @@ class DocumentationTests(unittest.TestCase):
         self.assertIn("archive-month-1.0.schema.json", spec)
         required = [
             "docs/09-critical-review.md", "docs/10-real-parser-dry-run.md",
+            "docs/11-first-publication.md",
             "docs/adr/0010-close-p1-contract-decisions.md",
             "tests/fixtures/parser/manifest.json",
             ".github/workflows/contracts.yml", "requirements-dev.txt",

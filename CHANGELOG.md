@@ -2,6 +2,24 @@
 
 Формат — за принципами Keep a Changelog; версії стосуються **контракту даних і документації**. Редакції окремих місячних файлів (`revision`) ведуться в самих файлах і не є версіями модуля.
 
+## [1.6] — 2027-01-01
+
+### Реалізовано
+
+- [`src/archive_svitlosk/pipeline.py`](src/archive_svitlosk/pipeline.py): production lifecycle — `draft`→`final` за 8-м числом, first-capture-wins, `missing`→`complete`, owner-only errata/reimport, `index.json`, `status/nightly.json`, scheduled-вікно 00:10–06:00, fail-closed без перезапису.
+- [`.github/workflows/nightly.yml`](.github/workflows/nightly.yml): щоденний/резервний запуск + `workflow_dispatch` (nightly/errata), `contents: write`, `concurrency: archive-data`; публікація в `data`.
+- **39 contract-тестів** (додано 7 lifecycle-тестів + перевірка workflow YAML); CI [#53152978000](https://github.com/ATomchuk/Archive-SvitloSk/actions/runs/53152978000) — success.
+
+### Опубліковано
+
+- Перший реальний архів: **`data/months/2026-12.json`** — draft, rev 1, 28 covered / 3 missing, SHA-256 `84dd3979…`, source commit `fc2b4455…`, contract `1.5`.
+- `data/index.json` і `data/status/nightly.json`; GitHub Pages [#53153146676](https://github.com/ATomchuk/Archive-SvitloSk/actions/runs/53153146676) — success; `https://atomchuk.github.io/Archive-SvitloSk/data/index.json` → HTTP 200.
+- Акт — [`docs/11-first-publication.md`](docs/11-first-publication.md).
+
+### Наступне
+
+- Зовнішній cron 00:20 Europe/Kyiv, branch protection, PWA-прототип, автоматична фіналізація 2026-12 8 січня.
+
 ## [1.5] — 2027-01-01
 
 ### Додано
