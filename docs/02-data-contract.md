@@ -1,6 +1,6 @@
 # 02. Контракт даних: словник полів та інваріанти
 
-> Статус: затверджено · 01.01.2027 · Редакція 1.3; контракт даних 1.0 · Нормативно: [`SPECIFICATION.md`](../SPECIFICATION.md) §3 і [`schemas/archive-month-1.0.schema.json`](../schemas/archive-month-1.0.schema.json) · Приклади: [`examples/`](../examples/README.md)
+> Статус: затверджено · 01.01.2027 · Редакція 1.4; контракт даних 1.0 · Нормативно: [`SPECIFICATION.md`](../SPECIFICATION.md) §3 і [`schemas/archive-month-1.0.schema.json`](../schemas/archive-month-1.0.schema.json) · Приклади: [`examples/`](../examples/README.md)
 
 Це довідник розробника й рев’юера: що означає кожне поле місячного файла, які значення допустимі, які комбінації заборонені. Синтаксис перевіряє JSON Schema; логічні інваріанти — незалежний валідатор (див. [`06-quality-and-acceptance.md`](06-quality-and-acceptance.md)).
 
@@ -44,7 +44,7 @@
 }
 ```
 
-`contract` — фактична версія `data_contract` парсера, з якої побудовано файл. Для v1.0 підтримується `1.4`; іншу версію імпортер не приймає без оновлення allowlist і тестів. Commit джерела в місячний файл не входить — він у `status/nightly.json`.
+`contract` — фактична версія `data_contract` парсера, з якої побудовано файл. Для v1.0 підтримуються `1.4` і `1.5`; іншу версію імпортер не приймає без оновлення allowlist і тестів. Commit джерела в місячний файл не входить — він у `status/nightly.json`.
 
 ### 2.2. `period`
 

@@ -1,6 +1,6 @@
 # Документація Archive-SvitloSk
 
-> Статус: v1.3 затверджено 01.01.2027 (ліцензійне доповнення, аудит і закриття P1-1–P1-3; контракт даних 1.0). Нормативний контракт — [`SPECIFICATION.md`](../SPECIFICATION.md); синтаксис — [`schemas/`](../schemas); приклади — [`examples/`](../examples); ліцензії — [`LICENSE`](../LICENSE) / [`LICENSE-DATA`](../LICENSE-DATA).
+> Статус: v1.4 затверджено 01.01.2027 (ліцензії, аудит, P1-1–P1-4/P1-6, тести/CI/dry-run; контракт даних 1.0). Нормативний контракт — [`SPECIFICATION.md`](../SPECIFICATION.md); синтаксис — [`schemas/`](../schemas); приклади — [`examples/`](../examples); ліцензії — [`LICENSE`](../LICENSE) / [`LICENSE-DATA`](../LICENSE-DATA).
 
 ## З чого почати
 
@@ -17,7 +17,7 @@
 
 | № | Документ | Що містить |
 |---|---|---|
-| — | [SPECIFICATION.md](../SPECIFICATION.md) | Нормативна специфікація v1.3: вимоги AR-01–AR-54, контракт, час, формули, життєвий цикл, PWA, версіонування, ліцензії |
+| — | [SPECIFICATION.md](../SPECIFICATION.md) | Нормативна специфікація v1.4: вимоги AR-01–AR-54, контракт, час, формули, життєвий цикл, PWA, версіонування, ліцензії |
 | 00 | [ТЗ](00-TZ-Archive-SvitloSk.md) | Затверджене технічне завдання, історія рішень Q1–Q8 і S1 |
 | 01 | [Обсяг і глосарій](01-scope-and-glossary.md) | Межі v1.0, контекст, ролі, словник термінів, «шари» |
 | 02 | [Контракт даних](02-data-contract.md) | Словник усіх полів, статуси, канонічні інтервали, антипатерни |
@@ -28,7 +28,8 @@
 | 07 | [Готовність GitHub](07-github-readiness.md) | Історичний pre-creation звіт: дослідження зв’язку з GitHub, описи/topics, settings, план, GO/NO-GO, rollback |
 | 08 | [Акт створення GitHub](08-github-launch-report.md) | Фактично створений репозиторій, гілки, коміти, Pages, перевірки, залишкові кроки |
 | 09 | [Критичний аудит](09-critical-review.md) | Аудит перед кодом: P0/P1/P2, план закриття, що вже виправлено |
-| 10 | [ADR](adr/README.md) | 10 архітектурних рішень із контекстом і наслідками (включно з ліцензіями й закриттям P1-1–P1-3) |
+| 10 | [Dry-run на реальних даних](10-real-parser-dry-run.md) | Грудень 2026: 31 доба, 28 covered, 3 missing; перевірка T-24, контракт парсера 1.5 |
+| 11 | [ADR](adr/README.md) | 10 архітектурних рішень із контекстом і наслідками (включно з ліцензіями, P1-1–P1-3, errata) |
 | — | [CHANGELOG.md](../CHANGELOG.md) | Історія змін контракту, документації, схеми |
 
 ## Машинні артефакти
@@ -40,6 +41,8 @@
 - [`index.synthetic.json`](../examples/index.synthetic.json) — приклад індексу з SHA-256 (синтетика).
 - [`.github/repository-metadata.json`](../.github/repository-metadata.json) — metadata для створення репозиторію.
 - [`scripts/github/`](../scripts/github/Test-ArchiveRepoReadiness.ps1) — preflight і скрипт створення.
+- [`src/archive_svitlosk/`](../src/archive_svitlosk/__init__.py) — еталонне ядро: інтервали, мапінг джерела, метрики, збірка, семантичний валідатор.
+- [`tests/`](../tests/test_examples.py) — 30 contract-тестів; [`scripts/contracts/dry_run_real_month.py`](../scripts/contracts/dry_run_real_month.py) — read-only dry-run.
 
 ## Джерела істини
 
@@ -50,4 +53,4 @@
 
 ## Що відкрито
 
-Усі рішення Q1–Q9 і S1 закриті; P1-1–P1-3 закриті в [ADR-0010](adr/0010-close-p1-contract-decisions.md). Відкритими лишаються P1-4–P1-6 з [09-critical-review.md](09-critical-review.md), тести/CI і реалізація конвеєра.
+Усі рішення Q1–Q9 і S1 закриті; P1-1–P1-4 і P1-6 закриті. P1-5: автоматичний docs-check додано, консолідація ТЗ/SPEC — P2. Наступний етап — реалізація щоденного конвеєра й публікації `data/index.json`.

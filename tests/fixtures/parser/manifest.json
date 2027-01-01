@@ -1,0 +1,33 @@
+{
+  "source_repo": "ATomchuk/Parser-SvitloSk-2",
+  "branch": "data",
+  "commit": "27adc3658b98591141b4202964803ddf9bc83487",
+  "contract": "1.5",
+  "dates": [
+    {
+      "date": "2026-12-01",
+      "status": "updated",
+      "revision": 3
+    },
+    {
+      "date": "2026-12-25",
+      "status": "waiting",
+      "revision": 0
+    },
+    {
+      "date": "2026-12-29",
+      "status": "initial",
+      "revision": 1
+    },
+    {
+      "date": "2026-12-30",
+      "status": "initial",
+      "revision": 1
+    },
+    {
+      "date": "2026-12-31",
+      "status": "waiting",
+      "revision": 0
+    }
+  ]
+}

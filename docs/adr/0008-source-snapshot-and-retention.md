@@ -12,7 +12,7 @@
 
 1. Джерело — лише `data/archive/gpv/YYYY-MM-DD.json` з гілки `data` парсера; один **pinned commit** на збірку.
 2. Використовуються `grid_48` (авторитетно) та `intervals` (взаємна перевірка); решта полів не переноситься.
-3. Підтримувана версія `data_contract` — явний allowlist (`1.4` для v1.0); інша → fail-closed.
+3. Підтримувана версія `data_contract` — явний allowlist (`1.4`, `1.5` для v1.0; `1.5` не змінює формат `archive/gpv`); інша → fail-closed.
 4. Мапа статусів: `initial/updated` → `complete`; `canceled` → `canceled`; `waiting/expired`/404 → `missing`; невалідний вхід → аварія без публікації.
 5. `missing` ніколи не дорівнює нулю. Уже зафіксовані в `draft` дні не перечитуються; `missing` може замінитися, якщо джерело з’явилося, поки місяць `draft`.
 6. Вікно backfill — 35 днів (за `retention.archive_days` парсера). Пропущене поза вікном лишається `missing`.

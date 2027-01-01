@@ -21,7 +21,7 @@ Archive-SvitloSk
 | Джерело | Роль | Ліцензія / умови | Що використовується |
 |---|---|---|---|
 | [АТ «Хмельницькобленерго»](https://hoe.com.ua/page/pogodinni-vidkljuchennja) | Першоджерело публікацій ГПВ | Публічні дані першоджерела; права належать першоджерелу | Опублікований графік ГПВ; безпосередньо архів із сайтом не працює |
-| [Parser-SvitloSk-2](https://github.com/ATomchuk/Parser-SvitloSk-2) · гілка `data` | Розбір, добовий архів, контракт `1.4` | Код MIT; похідні дані CC BY 4.0 | `data/archive/gpv/YYYY-MM-DD.json`: `date`, `status`, `subqueues[q].grid_48`, `intervals` |
+| [Parser-SvitloSk-2](https://github.com/ATomchuk/Parser-SvitloSk-2) · гілка `data` | Розбір, добовий архів, контракти `1.4`/`1.5` | Код MIT; похідні дані CC BY 4.0 | `data/archive/gpv/YYYY-MM-DD.json`: `date`, `status`, `subqueues[q].grid_48`, `intervals` |
 | [Archive-SvitloSk](https://github.com/ATomchuk/Archive-SvitloSk) | Місячний архів, статистика, індекс | Код/документація MIT; дані CC BY 4.0 | Похідні місячні JSON, індекс, статус |
 
 ## Що НЕ використовується

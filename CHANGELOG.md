@@ -2,6 +2,26 @@
 
 Формат — за принципами Keep a Changelog; версії стосуються **контракту даних і документації**. Редакції окремих місячних файлів (`revision`) ведуться в самих файлах і не є версіями модуля.
 
+## [1.5] — 2027-01-01
+
+### Додано
+
+- Еталонне ядро [`src/archive_svitlosk/`](src/archive_svitlosk/__init__.py): канонічні інтервали, мапінг Parser-SvitloSk-2, метрики `round1`, складання місяця/тижнів, семантичний валідатор, P1-1/P1-2/P1-3-правила.
+- **31 contract-тест** у [`tests/`](tests/test_examples.py) і GitHub Actions workflow [`.github/workflows/contracts.yml`](.github/workflows/contracts.yml); `requirements-dev.txt`.
+- 5 реальних добових фікстур парсера з commit `27adc365` ([manifest](tests/fixtures/parser/manifest.json)) і синтетичні `canceled_partial`/`canceled_full_day`.
+- Read-only dry-run [`scripts/contracts/dry_run_real_month.py`](scripts/contracts/dry_run_real_month.py) і звіт [docs/10-real-parser-dry-run.md](docs/10-real-parser-dry-run.md): 2026-12, 31 доба, 28 covered, 3 missing, 5 тижнів, Schema+semantic PASS.
+- Точний контракт довідника `subqueues` для PWA — `docs/05` §4.1 (URL, поля, пошук, `not_found`/`ambiguous`).
+
+### Уточнено
+
+- Allowlist `data_contract` парсера: **`1.4` і `1.5`**; `1.5` не змінює `archive/gpv` (перевірено dry-run).
+- `intervals` джерела — об’єкти `{from,to}`; `map_parser_day` конвертує в архівні рядки й перевіряє `grid_48`.
+- Версія документації/специфікації — **1.4**; контракт даних 1.0 і схеми **не змінювалися**.
+
+### Закрито
+
+- **P1-4** (тести/CI/реальні фікстури/dry-run) і **P1-6** (контракт довідника для PWA). **P1-5**: автоматичний docs-check додано; консолідація ТЗ/SPEC — P2.
+
 ## [1.4] — 2027-01-01
 
 ### Закрито P1-1–P1-3 (ADR-0010)
