@@ -1,6 +1,8 @@
 # Local scratch and validation tools
 .work/
 .tools/
+.test-tmp/
+test-tmp/
 tmp/
 
 # Generated data belongs to the data branch, never to main

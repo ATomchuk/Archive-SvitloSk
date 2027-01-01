@@ -51,6 +51,7 @@ class DocumentationTests(unittest.TestCase):
             "docs/adr/0010-close-p1-contract-decisions.md",
             "tests/fixtures/parser/manifest.json",
             ".github/workflows/contracts.yml", "requirements-dev.txt",
+            ".github/workflows/nightly.yml", "src/archive_svitlosk/pipeline.py",
             "src/archive_svitlosk/__init__.py",
         ]
         for path in required:
@@ -77,6 +78,16 @@ class DocumentationTests(unittest.TestCase):
                 for key in ("name", "description", "body"):
                     self.assertIn(key, data, f"{path.name}: missing {key}")
                 self.assertIsInstance(data["body"], list)
+
+    def test_workflows_are_valid_yaml(self) -> None:
+        workflows = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
+        names = {p.name for p in workflows}
+        self.assertEqual(names, {"contracts.yml", "nightly.yml"})
+        for path in workflows:
+            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            self.assertIsInstance(data, dict)
+            self.assertIn("jobs", data)
+            self.assertTrue(data["jobs"], path.name)
 
 
 if __name__ == "__main__":
