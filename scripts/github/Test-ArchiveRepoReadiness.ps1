@@ -29,7 +29,13 @@ function Add-Result {
 }
 function Invoke-External {
     param([string]$File, [string[]]$Arguments)
-    $output = & $File @Arguments 2>&1 | Out-String
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $output = & $File @Arguments 2>&1 | Out-String
+    } finally {
+        $ErrorActionPreference = $previous
+    }
     [pscustomobject]@{ ExitCode = $LASTEXITCODE; Output = $output.Trim() }
 }
 
@@ -165,7 +171,8 @@ if ($missing.Count -eq 0) {
     Add-Result FAIL 'Required files' ("missing: " + ($missing -join ', '))
 }
 
-$jsonFiles = @(Get-ChildItem -Recurse -File -Filter '*.json' | Where-Object { $_.FullName -notmatch '\\\.work\\|\\\.tools\\|\\node_modules\\|\\\.git\\' })
+$jsonDirs = @('.github', 'schemas', 'examples', 'docs', 'scripts') | Where-Object { Test-Path -LiteralPath $_ }
+$jsonFiles = @(Get-ChildItem -LiteralPath $jsonDirs -Recurse -File -Filter '*.json') + @(Get-ChildItem -LiteralPath '.' -File -Filter '*.json')
 $badJson = @()
 foreach ($file in $jsonFiles) {
     try { $null = Get-Content -LiteralPath $file.FullName -Raw -Encoding utf8 | ConvertFrom-Json }

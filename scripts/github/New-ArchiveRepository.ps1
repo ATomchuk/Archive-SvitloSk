@@ -70,7 +70,13 @@ if (-not $Execute) {
 $user = (& gh api user --jq '.login' 2>$null)
 if ($LASTEXITCODE -ne 0 -or $user -ne $Owner) { Fail "gh is not authenticated as $Owner (or API is unavailable)." }
 
-$existing = & gh api "repos/$Full" 2>&1 | Out-String
+$previousErrorAction = $ErrorActionPreference
+$ErrorActionPreference = 'Continue'
+try {
+    $existing = & gh api "repos/$Full" 2>&1 | Out-String
+} finally {
+    $ErrorActionPreference = $previousErrorAction
+}
 if ($LASTEXITCODE -eq 0) { Fail "Repository $Full already exists. This script never overwrites an existing repository." }
 if ($existing -notmatch '404|Not Found') { Fail "Could not confirm that $Full is absent: $($existing.Trim())" }
 
