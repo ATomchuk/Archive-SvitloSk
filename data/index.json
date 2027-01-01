@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "dataset": "archive-index",
+  "generated_at": "2027-01-01T16:39:31+02:00",
+  "months": [
+    {
+      "month": "2026-12",
+      "status": "draft",
+      "revision": 1,
+      "path": "months/2026-12.json",
+      "sha256": "84dd39790f019bd845805b940bdef9a706686fbd68d879e6a5ad007545306e3a",
+      "size_bytes": 54895
+    }
+  ]
+}

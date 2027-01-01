@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "dataset": "archive-status",
+  "generated_at": "2027-01-01T16:39:31+02:00",
+  "last_run": {
+    "started_at": "2027-01-01T16:39:31+02:00",
+    "finished_at": "2027-01-01T16:39:31+02:00",
+    "outcome": "ok",
+    "mode": "nightly",
+    "source_commit": "fc2b44550457ab59d2eee4dc391c11cca719e008",
+    "source_contract": "1.5",
+    "updated_months": [
+      {
+        "month": "2026-12",
+        "revision": 1,
+        "status": "draft"
+      }
+    ],
+    "warnings": [],
+    "errors": []
+  }
+}
