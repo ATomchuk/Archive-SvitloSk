@@ -1,6 +1,6 @@
 # 02. Контракт даних: словник полів та інваріанти
 
-> Статус: затверджено · 01.01.2027 · Редакція 1.2; контракт даних 1.0 · Нормативно: [`SPECIFICATION.md`](../SPECIFICATION.md) §3 і [`schemas/archive-month-1.0.schema.json`](../schemas/archive-month-1.0.schema.json) · Приклади: [`examples/`](../examples/README.md)
+> Статус: затверджено · 01.01.2027 · Редакція 1.3; контракт даних 1.0 · Нормативно: [`SPECIFICATION.md`](../SPECIFICATION.md) §3 і [`schemas/archive-month-1.0.schema.json`](../schemas/archive-month-1.0.schema.json) · Приклади: [`examples/`](../examples/README.md)
 
 Це довідник розробника й рев’юера: що означає кожне поле місячного файла, які значення допустимі, які комбінації заборонені. Синтаксис перевіряє JSON Schema; логічні інваріанти — незалежний валідатор (див. [`06-quality-and-acceptance.md`](06-quality-and-acceptance.md)).
 
@@ -65,6 +65,7 @@
 4. `missing_days` точно дорівнює `[d.date for d in days if d.status == "missing"]`.
 5. Для `final`: `data_through == to` і `covered_days + missing_days.length == expected_days`. Для відкритого поточного місяця це не обов’язково.
 6. Майбутні дати відсутні в `days[]` і `missing_days`.
+7. Місяць із `covered_days == 0` (усі враховані доби `missing`) **не публікується**: файла й запису в `index.json` немає. `covered_days` завжди ≥ 1; `stats` ніколи не дорівнює `null` на рівні місяця. PWA трактує відсутній місяць як прогалину, не як нуль.
 
 ## 3. `days[]`
 
