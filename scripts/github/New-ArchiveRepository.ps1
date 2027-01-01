@@ -87,6 +87,10 @@ if ($dirty) { Fail 'Working tree is not clean. Commit changes before creating th
 foreach ($p in @('README.md', 'LICENSE', 'LICENSE-DATA', 'SPECIFICATION.md', 'docs/07-github-readiness.md', '.github/repository-metadata.json')) {
     if (-not (Test-Path -LiteralPath $p)) { Fail "Missing required file: $p" }
 }
+# From here on, native tools may legitimately exit non-zero (for example an
+# absent remote or page). We check $LASTEXITCODE explicitly instead of letting
+# Windows PowerShell turn stderr into a terminating error.
+$ErrorActionPreference = 'Continue'
 
 # --- 1. Create repository ---------------------------------------------------
 Write-Host "1/6 Creating $Full ..." -ForegroundColor Cyan

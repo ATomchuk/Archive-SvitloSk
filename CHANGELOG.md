@@ -2,6 +2,27 @@
 
 Формат — за принципами Keep a Changelog; версії стосуються **контракту даних і документації**. Редакції окремих місячних файлів (`revision`) ведуться в самих файлах і не є версіями модуля.
 
+## [1.2] — 2027-01-01
+
+### Зроблено
+
+- Створено публічний GitHub-репозиторій [`ATomchuk/Archive-SvitloSk`](https://github.com/ATomchuk/Archive-SvitloSk).
+- Опубліковано `main` (документація v1.1, ліцензії, community-файли), створено orphan-гілку `data` з `.nojekyll`, `.gitattributes`, `data/README.md`.
+- Увімкнено GitHub Pages: source `data`, path `/`; build `built`; base URL `https://atomchuk.github.io/Archive-SvitloSk/data/`. Перевірено `data/README.md` → HTTP 200.
+- Застосовано description, 14 topics, issues on, wiki/projects/discussions off, squash-only merge, delete-branch-on-merge.
+
+### Виправлено
+
+- `New-ArchiveRepository.ps1` тепер коректно обробляє очікуваний ненульовий stderr зовнішніх команд у Windows PowerShell 5.1 (`$ErrorActionPreference = 'Continue'` після preflight, явні перевірки `$LASTEXITCODE`).
+
+### Додано
+
+- [`docs/08-github-launch-report.md`](docs/08-github-launch-report.md) — акт створення, перевірки, залишкові кроки.
+
+### Ще не зроблено
+
+- `data/index.json`, `data/months/*.json`, `data/status/nightly.json` — з’являться після реалізації конвеєра. `data/` зараз містить лише bootstrap-заглушку. Корінь Pages (`/`) віддає 404, поки немає лендингу; homepage не задано.
+
 ## [1.1] — 2027-01-01
 
 ### Затверджено
